@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030610">
+<meta name="description" content="从太阳出发，沿轨道依次飞掠八大行星，途经月球与小行星带。60 秒的太阳系漫游。">
+<meta name="author" content="Planet textures adapted from Solar System Scope, https://www.solarsystemscope.com/textures/ · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(-24 24 24)'%3E%3Ccircle fill='%23f9cf91' cx='24' cy='24' r='14'/%3E%3Cellipse cx='24' cy='24' rx='23' ry='5' fill='none' stroke='%23d7985b' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E">
+<title>穿越太阳系 · Solar Odyssey</title>
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<main id="cinema" class="intro loading" aria-label="穿越太阳系，60 秒航行短片">
+ <div id="stage">
+  <canvas id="movie" width="1920" height="1080" aria-label="太阳系飞行之旅"></canvas>
+  <div id="veil"></div>
+  <section id="poster" aria-label="片头">
+    <div class="caption">
+      <div class="kicker" lang="en">Solar Odyssey</div>
+      <h1>穿越太阳系</h1>
+      <div class="startRow">
+        <button id="begin" aria-label="播放短片">
+          <svg viewBox="0 0 24 24" class="triangle"><path d="M5 4Q5 1.7 7.1 2.9L21.1 11Q22.8 12 21.1 13L7.1 21.1Q5 22.3 5 20Z"/></svg>播放短片
+        </button>
+        <span class="length">01:00</span>
+      </div>
+    </div>
+    <nav id="stations" aria-label="跳转到天体"></nav>
+  </section>
+  <section class="utility" aria-label="播放设置">
+    <button id="sound" class="round" title="静音 (M)" aria-label="静音">
+      <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4.5v15L7 15H3Z"/><path class="on" d="M15.8 8.7a5.3 5.3 0 0 1 0 6.6M19 5.5a9.7 9.7 0 0 1 0 13"/><path class="off" d="M16 9l6 6m0-6-6 6"/></svg>
+    </button>
+    <button id="full" class="round" title="全屏 (F)" aria-label="全屏">
+      <svg viewBox="0 0 24 24"><path class="enter" d="M3.5 9V3.5H9M15 3.5h5.5V9M20.5 15v5.5H15M9 20.5H3.5V15"/><path class="exit" d="M3.5 9H9V3.5M15 3.5V9h5.5M20.5 15H15v5.5M9 20.5V15H3.5"/></svg>
+    </button>
+  </section>
+  <button id="home" class="round" title="返回片头" aria-label="返回片头">
+    <svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></svg>
+  </button>
+  <section id="player" aria-label="播放控制">
+    <div class="actions">
+      <button id="toggle" aria-label="播放">
+        <svg viewBox="0 0 24 24" class="triangle"><path d="M5 4Q5 1.7 7.1 2.9L21.1 11Q22.8 12 21.1 13L7.1 21.1Q5 22.3 5 20Z"/></svg>
+        <svg viewBox="0 0 24 24" class="pause"><path stroke-width="4.5" stroke-linecap="butt" d="M7 3v18m10-18v18"/></svg>
+      </button>
+      <button id="next" title="下一站" aria-label="下一站">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" stroke-width="1" d="M4.5 4v16l12-8Z"/><path d="M19 4v16"/></svg>
+      </button>
+      <span class="timer"><span id="time">00:00</span><span class="slash">/</span><span class="total">01:00</span></span>
+    </div>
+    <div id="track">
+      <span class="line"></span>
+      <span class="line elapsed"></span>
+      <span id="marks"></span>
+      <span class="head"></span>
+      <input id="position" type="range" min="0" max="60" step=".01" value="0" aria-label="播放进度">
+      <output id="tip"></output>
+    </div>
+    <button id="repeat" aria-label="重新播放" title="重新播放 (R)">
+      <svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 .42 5M4 4v6h6"/></svg>
+    </button>
+  </section>
+  <div id="loading" role="status"><i></i></div>
+ </div>
+ <audio id="music" preload="auto"></audio>
+</main>
+<script src="planets.js"></script>
+<script src="belt.js"></script>
+<script src="voyage.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

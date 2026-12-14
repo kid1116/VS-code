@@ -1,0 +1,43 @@
+const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('node:assert/strict'),path=require('path');
+process.chdir(path.join(__dirname,'..'));
+(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-accelerated-2d-canvas','--disable-dev-shm-usage']});
+  try{
+    const errors=[];
+    const page=await browser.newPage({viewport:{width:1440,height:900}});
+    const listen=p=>p.on('pageerror',e=>{console.error(e);errors.push(e)});
+    listen(page);
+    const response=await page.goto('http://127.0.0.1:3000/');
+    assert.equal(response.status(),200);
+    await page.waitForFunction(()=>window.filmReady);
+    assert.equal(await page.locator('.stop').count(),10);
+    await page.waitForTimeout(520);
+    await page.screenshot({path:'/tmp/solar-top.jpg',quality:95});
+    await page.click('#begin');await page.waitForFunction(()=>document.querySelector('audio').currentTime>.33);
+    await page.keyboard.press('Space');assert.ok(await page.evaluate(()=>document.querySelector('audio').paused));
+    await page.click('#home');await page.locator('.stop').nth(3).click();
+    await page.waitForFunction(()=>document.querySelector('audio').currentTime>19.25);
+    await page.mouse.move(90,858);await page.click('#next');await page.waitForFunction(()=>document.querySelector('audio').currentTime>24.6);
+    await page.keyboard.press('m');assert.ok(await page.evaluate(()=>document.querySelector('audio').muted));
+    await page.keyboard.press('Space');
+    const b=await page.locator('#position').boundingBox();
+    await page.mouse.click(b.x+b.width*.731,b.y+15);
+    const sec=await page.locator('#position').inputValue();assert.ok(Math.abs(sec-43.86)<.2);
+    await page.screenshot({path:'/tmp/solar-pause.jpg',quality:95});
+    await page.click('#repeat');await page.waitForFunction(()=>+document.querySelector('#position').value<2);
+    await page.close();console.log('Online playback, 10 stops, Earth, Moon, audio, seek and restart OK.');
+    const phone=await browser.newPage({viewport:{width:390,height:844},hasTouch:true});
+    listen(phone);
+    await phone.setContent(fs.readFileSync('solar-odyssey.html','utf8'));
+    await phone.waitForFunction(()=>window.filmReady);
+    await phone.waitForTimeout(490);await phone.screenshot({path:'/tmp/solar-mobile.jpg',quality:95});
+    await phone.locator('.stop').nth(9).tap();
+    await phone.waitForFunction(()=>document.querySelector('audio').currentTime>52.2);
+    if(await phone.locator('.still-ui').count())await phone.tap('#movie');
+    await phone.tap('#full');await phone.waitForSelector('.full');
+    const rect=await phone.locator('#stage').boundingBox();assert.ok(rect.width<=391&&rect.height>650);
+    await phone.waitForFunction(()=>+document.querySelector('#position').value>=60);
+    assert.equal(await phone.locator('#time').textContent(),'01:00');
+    assert.deepEqual(errors,[]);console.log('Standalone HTML, touch, fullscreen, Neptune and ending OK.');
+  }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

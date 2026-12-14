@@ -1,44 +1,13 @@
-# 墨龙吟
+# 前端动画短片
 
-36 秒原创水墨仙侠动画。浏览器用原生 JavaScript 和 Canvas 2D 实时合成画面，按音轨时间推进分镜。点击画面或左下角播放键开始，右下方可选章节。手机竖屏下，点全屏会将画幅转为横向。
+| [穿越太阳系](./solar/) · 60 秒 | [墨龙吟](./molongyin/) · 36 秒 |
+| :--- | :--- |
+| [![穿越太阳系](covers/solar.jpg)](./solar/) | [![墨龙吟](covers/molongyin.jpg)](./molongyin/) |
+| 从太阳飞向海王星，沿途飞掠地球、月球和小行星带。 | 穿过云海古城，墨滴凝成巨龙，与漫天剑气相撞，山河画卷随之破碎。 |
+| [1080p 成片](https://github.com/kid1116/VS-code/raw/refs/heads/video/solar/solar-odyssey-1080p.mp4) · [离线网页版](https://github.com/kid1116/VS-code/raw/refs/heads/video/solar/solar-odyssey.html) · [源码包](https://github.com/kid1116/VS-code/raw/refs/heads/video/solar/solar-source.zip) | [1080p 成片](https://github.com/kid1116/VS-code/raw/refs/heads/video/molongyin/molongyin-1080p.mp4) · [离线网页版](https://github.com/kid1116/VS-code/raw/refs/heads/video/molongyin/%E5%A2%A8%E9%BE%99%E5%90%9F.html) · [源码包](https://github.com/kid1116/VS-code/raw/refs/heads/video/molongyin/molongyin-source.zip) |
 
-## 从 GitHub 下载
+下载离线网页版后，用浏览器打开 HTML 文件即可播放、跳转章节或全屏观看。若浏览器直接播放 MP4，可在播放器菜单中选择下载。
 
-打开下方文件，点击右上角的 **Download raw file**。如需一次下载所有文件，点击仓库首页的 **Code → Download ZIP**。
+[一次下载两部作品及全部源码（ZIP）](https://github.com/kid1116/VS-code/archive/refs/heads/video.zip)
 
-| 文件 | 用途 |
-| --- | --- |
-| [高清成片](./molongyin-1080p.mp4) | 1920 × 1080，30 帧每秒，H.264 视频与 AAC 立体声 |
-| [离线播放器](./墨龙吟.html) | 保存后用浏览器直接打开，支持章节跳转和全屏 |
-| [源码包](./molongyin-source.zip) | 分镜代码、画稿、配乐、离线播放器及导出脚本 |
-
-## 观看和修改
-
-双击根目录的 `墨龙吟.html` 即可离线观看。图片和配乐均在文件内，不需要联网或安装组件。碰撞时有一次短暂的白色闪光。
-
-要修改源文件，在解压后的根目录执行 `python3 -m http.server 3000 --bind 127.0.0.1 --directory film`，用浏览器访问 `http://127.0.0.1:3000/`。开发版读取图片像素以生成墨滴目标位置，因此通过 HTTP 预览。改完运行 `node making/pack.cjs` 重新打包单文件版。
-
-| 按键 | 功能 |
-| --- | --- |
-| 空格、K | 播放或暂停 |
-| 左右方向键 | 前后跳转 3 秒 |
-| Home、End | 片头或片尾 |
-| F | 全屏 |
-| M | 静音 |
-| R | 从头播放 |
-
-## 分镜与代码
-
-- 0 至 12 秒，镜头从山崖掠过塔尖、城门和河谷。`film/film.js` 控制相机、景深层次、出入场和全片时间轴。
-- 12 至 22.5 秒，11,400 个墨滴沿旋流聚集。`film/dragon.js` 采样龙首墨迹，再以三次 B 样条计算龙身、鳞片和爪的位置。
-- 22.5 至 28.5 秒，剑气从山崖升起，合向龙息。`film/battle.js` 计算剑阵、光晕、冲击波和火星。
-- 28.5 秒发生碰撞。0.93 秒后纸片从撞击点震开。`film/fracture.js` 把定格画面分割成有共同边界的纸片，计算翻滚、透视和投影。
-- 32.5 至 36 秒，碎片散尽，片名和朱印收尾。
-
-`film/atelier.js` 负责画稿的纸白分离、笔触纹理、流云、飞鸟和落花。`film/assets` 包含为本片生成的水墨图层及原创合成音轨。`film/index.html`、`film/player.js` 和 `film/player.css` 负责播放器。静止时渲染高分辨率画面，播放中根据帧耗时调整内部画布大小。
-
-## 可选的生产工具
-
-- `making/score.py` 合成琴、笛、鼓、风声、龙吟、剑鸣和纸张碎裂声。重制音轨需要 Python 3、NumPy、SciPy 和支持 libmp3lame 的 FFmpeg。重新生成后再打包 HTML。
-- `node making/export.cjs` 读取根目录的单文件版，以 1920 × 1080、30 帧每秒绘制 1,080 帧并输出带立体声的母版 `墨龙吟.mp4`。请先保存同名旧版本。需要 Node.js、Playwright、Chromium、带 libx264 的 FFmpeg。脚本默认浏览器路径为 `/usr/bin/chromium`，可用环境变量 `CHROMIUM` 指定其他路径。
-- 开发服务运行时，执行 `node making/test.cjs` 可复查桌面和移动端交互。测试使用 Chromium 的无头模式。
+《穿越太阳系》使用 [Solar System Scope](https://www.solarsystemscope.com/textures/) 的天体纹理，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可使用并调整了色彩和光照。详见[纹理来源与署名](./solar/CREDITS.md)。
